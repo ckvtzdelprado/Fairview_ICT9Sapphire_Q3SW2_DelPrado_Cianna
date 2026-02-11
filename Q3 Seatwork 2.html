@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f9d6ea;
+            color:rgb(148, 84, 108);
+            font-family: Arial;
+        }
+
+        .card{
+            background:#e8adc7;
+            border-radius:15px;
+            padding:20px;
+        }
+
+        .brand-btn{
+            border-radius:20px;
+            margin:5px;
+        }
+
+        .discount-box{
+            background:#f9c4d0;
+            padding:10px 20px;
+            border-radius:20px;
+            display:inline-block;
+        }
+
+        footer{
+            margin-top:40px;
+            text-align:center;
+
+        }
+
+        
+    </style>
+</head>
+
+<body class="container py-4">
+
+    <!-- PAGE TITLE -->
+    <h1 class="text-center mb-4">Product Locator</h1>
+    <p class="text-center">Enter your budget and find pairs of shoes!</p>
+
+    <!-- BUDGET SECTION -->
+    <div class="card text-center mb-4">
+        <h2>Shoe Finder</h2>
+
+        <input type="number" id="budget" class="form-control w-50 mx-auto"
+               placeholder="Enter your budget">
+
+        <button onclick="findProducts()" class="btn btn-info mt-3">
+            Find Products
+        </button>
+
+        <p id="result" class="mt-3"></p>
+    </div>
+
+    
+    <div class="card mb-4">
+        <h2>Recommended Brands</h2>
+
+        <button class="btn btn-primary brand-btn" onclick="showBrand('Adidas')">Adidas</button>
+        <button class="btn btn-primary brand-btn" onclick="showBrand('Nike')">Nike</button>
+        <button class="btn btn-primary brand-btn" onclick="showBrand('Puma')">Puma</button>
+        <button class="btn btn-danger brand-btn" onclick="showBrand('New Balance')">New Balance</button>
+        
+
+        <p id="brandOutput" class="mt-3"></p>
+    </div>
+
+    
+    <div class="card mb-4">
+        <h2>Store Location</h2>
+        <p>📍 Puma - Ayala Malls Fairview Terraces</p>
+        <p>📍 Adidas - Sm Fairview</p>
+    </div>
+
+   
+    <div class="card mb-4">
+        <h2>Recommended Products</h2>
+        <p>Puma Speedcat - ₱7,000</p>
+        <p>Adidas Superstar - ₱6,000</p>
+    </div>
+
+    
+    <footer>
+        <p>
+            Need more info?
+            <a href="https://www.asics.com/ph/en-ph/shoe-size-guide" target="_blank" class="text-info">
+                Visit Shoe Guide
+            </a>
+        </p>
+    </footer>
+
+<script>
+
+let nikePrice = 5000;
+let adidasPrice = 3500;
+let pumaPrice = 2500;
+
+function findProducts(){
+
+    
+    let budget = parseInt(document.getElementById("budget").value);
+
+    
+    if(budget >= nikePrice){
+        document.getElementById("result").innerHTML =
+            "✅ Recommended Brand: Nike 👟";
+    }
+    else if(budget >= adidasPrice){
+        document.getElementById("result").innerHTML =
+            "✅ Recommended Brand: Adidas 👟";
+    }
+    else if(budget >= pumaPrice){
+        document.getElementById("result").innerHTML =
+            "✅ Recommended Brand: Puma 👟";
+    }
+    else{
+        document.getElementById("result").innerHTML =
+            "❌ Budget too low for branded shoes.";
+    }
+}
+</script>
+
